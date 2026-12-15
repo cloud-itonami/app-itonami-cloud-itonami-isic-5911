@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-5911
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.filmproductionoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-5911")
+  (:iri-base "https://itonami.cloud/ns/film-production-operations#")
+
+  (class :film-production-operations/ProductionProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:film-production-operations/DomainGovernedArtifact])
+    (:primary-key :film-production-operations/proposalId)
+    (:required [:film-production-operations/proposalId :film-production-operations/title :film-production-operations/isicCode :film-production-operations/proposedBudget :film-production-operations/status :film-production-operations/directiveId])
+    (:invariant "A proposal's status field must always follow the ordered lifecycle; no direct transition from draft to committed is permitted without passin")
+    (:meaning "Enforces that a ProductionProposal can only transition through the defined lifecycle states (draft → submitted → advised → governed → decide"))
+
+  (class :film-production-operations/GovernorDirective
+    (:extends [:kotoba/Resource])
+    (:implements [:film-production-operations/DomainGovernedArtifact])
+    (:primary-key :film-production-operations/directiveId)
+    (:required [:film-production-operations/directiveId :film-production-operations/directiveType :film-production-operations/rationale :film-production-operations/trustScore :film-production-operations/issuedAt :film-production-operations/requiresHumanReview :film-production-operations/proposalId])
+    (:invariant "A GovernorDirective's directiveType must be one of {commit, hold, escalate}; any directive attempting to finalize platform posting, content")
+    (:meaning "Ensures that the Governor can only issue commit, hold, or escalate directives and never directly executes safety, HR, legal, or creative-fin"))
+
+  (class :film-production-operations/AdvisorAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:film-production-operations/DomainGovernedArtifact])
+    (:primary-key :film-production-operations/assessmentId)
+    (:required [:film-production-operations/assessmentId :film-production-operations/riskLevel :film-production-operations/complianceFlags :film-production-operations/confidence :film-production-operations/assessedAt :film-production-operations/proposalId])
+    (:invariant "An AdvisorAssessment's confidence score must be non-negative and not exceed 1.0; the GovernorDirective's trustScore must reflect the cumulat")
+    (:meaning "Tracks and accumulates advisor trust scores over time, ensuring that only advisors with sufficient accumulated trust can influence governanc"))
+
+  (class :film-production-operations/ProductionPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:film-production-operations/DomainGovernedArtifact])
+    (:primary-key :film-production-operations/phaseId)
+    (:required [:film-production-operations/phaseId :film-production-operations/phaseName :film-production-operations/sequenceOrder :film-production-operations/startedAt :film-production-operations/isComplete])
+    (:invariant "An OperationRecord's auditHash must be a non-empty string; any operation record with a missing or malformed audit hash is flagged for immedi")
+    (:meaning "Guarantees that every OperationRecord carries a verifiable audit hash, ensuring tamper-evident coordination history."))
+
+  (class :film-production-operations/OperationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:film-production-operations/DomainGovernedArtifact])
+    (:primary-key :film-production-operations/operationId)
+    (:required [:film-production-operations/operationId :film-production-operations/operationType :film-production-operations/executedBy :film-production-operations/executedAt :film-production-operations/auditHash :film-production-operations/phaseId :film-production-operations/credentialId])
+    (:invariant "For any two ProductionPhase records within the same proposal context, sequenceOrder values must be unique and strictly ordered; no phase may")
+    (:meaning "Enforces that production phases maintain a strictly monotonically increasing sequence order with no gaps or duplicates."))
+
+  (class :film-production-operations/IdentityCredential
+    (:extends [:kotoba/Resource])
+    (:implements [:film-production-operations/DomainGovernedArtifact])
+    (:primary-key :film-production-operations/credentialId)
+    (:required [:film-production-operations/credentialId :film-production-operations/actorRole :film-production-operations/isVerified :film-production-operations/issuedAt :film-production-operations/expiresAt])
+    (:invariant "An IdentityCredential with actorRole 'proposer' may only authorize operations of type scheduling or budget-allocation; only 'operator' crede")
+    (:meaning "Ensures that an IdentityCredential's actorRole strictly determines which operation types the holder may execute, preventing privilege escala"))
+
+  (relation :film-production-operations/proposalHasGovernorDirective
+    (:from :film-production-operations/ProductionProposal)
+    (:to :film-production-operations/GovernorDirective)
+    (:foreign-key :film-production-operations/proposalId))
+
+  (relation :film-production-operations/proposalHasAdvisorAssessment
+    (:from :film-production-operations/ProductionProposal)
+    (:to :film-production-operations/AdvisorAssessment)
+    (:foreign-key :film-production-operations/proposalId))
+
+  (relation :film-production-operations/productionPhaseContainsOperation
+    (:from :film-production-operations/ProductionPhase)
+    (:to :film-production-operations/OperationRecord)
+    (:foreign-key :film-production-operations/phaseId))
+
+  (relation :film-production-operations/identityCredentialAuthorizesOperation
+    (:from :film-production-operations/IdentityCredential)
+    (:to :film-production-operations/OperationRecord)
+    (:foreign-key :film-production-operations/credentialId))
+
+  (relation :film-production-operations/governorDirectiveDecidesProposal
+    (:from :film-production-operations/GovernorDirective)
+    (:to :film-production-operations/ProductionProposal)
+    (:foreign-key :film-production-operations/directiveId))
+
+  (action :film-production-operations/draft-production-proposal
+    (:target :film-production-operations/ProductionProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new production proposal artifact in draft status for a film, video or TV programme production activity."))
+
+  (action :film-production-operations/submit-proposal-for-advisory
+    (:target :film-production-operations/ProductionProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a draft proposal to submitted status, triggering the advisor assessment pipeline."))
+
+  (action :film-production-operations/issue-governor-directive
+    (:target :film-production-operations/GovernorDirective)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a governor directive (commit, hold, or escalate) linked to a reviewed proposal, recording the trust score and rationale."))
+
+  (action :film-production-operations/complete-production-phase
+    (:target :film-production-operations/ProductionPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a production phase as complete and advances the sequence to the next phase."))
+
+  (action :film-production-operations/record-coordination-operation
+    (:target :film-production-operations/OperationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs an auditable back-office coordination operation with audit-ledger hash verification."))
+
+  (action :film-production-operations/verify-identity-credential
+    (:target :film-production-operations/IdentityCredential)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an identity credential as verified, enabling the holder to execute authorized operations."))
+
+)

@@ -1,23 +1,16 @@
-export {
-  completeProductionPhase,
-  draftProductionProposal,
-  issueGovernorDirective,
-  recordCoordinationOperation,
-  submitProposalForAdvisory,
-  verifyIdentityCredential,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AdvisorAssessment,
-  GovernorDirective,
-  IdentityCredential,
-  OperationRecord,
-  ProductionPhase,
-  ProductionProposal,
+  RepositoryAnchor,
+  Isic5911ConceptNode,
+  Isic5911CrosswalkEdge,
+  Isic5911Receipt,
+  Isic5911SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

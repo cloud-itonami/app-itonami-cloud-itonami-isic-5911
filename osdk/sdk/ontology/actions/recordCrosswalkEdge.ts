@@ -8,11 +8,17 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace recordCoordinationOperation {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    auditHash: {
-      displayName: 'AuditHash';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -23,10 +29,10 @@ export namespace recordCoordinationOperation {
       nullable: false;
       type: 'timestamp';
     };
-    credentialId: {
-      displayName: 'CredentialId';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     egressPermitted: {
@@ -34,18 +40,6 @@ export namespace recordCoordinationOperation {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    executedAt: {
-      displayName: 'ExecutedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    executedBy: {
-      displayName: 'ExecutedBy';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,22 +53,34 @@ export namespace recordCoordinationOperation {
       nullable: false;
       type: 'string';
     };
-    operationId: {
-      displayName: 'OperationId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    operationType: {
-      displayName: 'OperationType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    phaseId: {
-      displayName: 'PhaseId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -92,30 +98,32 @@ export namespace recordCoordinationOperation {
   };
 
   /**
-   * Logs an auditable back-office coordination operation with audit-ledger hash verification.
+   * Record a verified crosswalk edge from ISIC-5911.
    */
   export interface Params {
-    readonly auditHash?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly credentialId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly executedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly executedBy: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly operationId: ActionParam.PrimitiveType<'string'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly operationType: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly phaseId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace recordCoordinationOperation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Logs an auditable back-office coordination operation with audit-ledger hash verification.
+     * Record a verified crosswalk edge from ISIC-5911.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: recordCoordinationOperation.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<recordCoordinationOperation.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Logs an auditable back-office coordination operation with audit-ledger hash verification.
+ * Record a verified crosswalk edge from ISIC-5911.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [auditHash]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [credentialId]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} executedAt
- * @param {ActionParam.PrimitiveType<"string">} executedBy
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} operationId
- * @param {ActionParam.PrimitiveType<"string">} operationType
- * @param {ActionParam.PrimitiveType<"string">} [phaseId]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface recordCoordinationOperation extends ActionDefinition<recordCoordinationOperation.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'recordCoordinationOperation';
-    description: 'Logs an auditable back-office coordination operation with audit-ledger hash verification.';
-    displayName: 'Record Coordination Operation';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-5911.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      OperationRecord: {
+      Isic5911CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: recordCoordinationOperation.ParamsDefinition;
-    rid: 'ri.action.record-coordination-operation';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'record-coordination-operation';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: recordCoordinationOperation.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'recordCoordinationOperation';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'record-coordination-operation';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const recordCoordinationOperation: recordCoordinationOperation = {
-  apiName: 'recordCoordinationOperation',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'record-coordination-operation',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

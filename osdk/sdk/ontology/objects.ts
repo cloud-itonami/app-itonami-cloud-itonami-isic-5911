@@ -1,6 +1,6 @@
-export { AdvisorAssessment } from './objects/AdvisorAssessment.js';
-export { GovernorDirective } from './objects/GovernorDirective.js';
-export { IdentityCredential } from './objects/IdentityCredential.js';
-export { OperationRecord } from './objects/OperationRecord.js';
-export { ProductionPhase } from './objects/ProductionPhase.js';
-export { ProductionProposal } from './objects/ProductionProposal.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic5911ConceptNode } from './objects/Isic5911ConceptNode.js';
+export { Isic5911CrosswalkEdge } from './objects/Isic5911CrosswalkEdge.js';
+export { Isic5911Receipt } from './objects/Isic5911Receipt.js';
+export { Isic5911SchemeEntry } from './objects/Isic5911SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

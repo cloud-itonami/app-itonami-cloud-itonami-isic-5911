@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionProposal } from './ProductionProposal.js';
+import type { Isic5911ConceptNode } from './Isic5911ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,28 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernorDirective {
+export namespace Isic5911CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'directiveId'
-    | 'directiveType'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'issuedAt'
-    | 'proposalId'
-    | 'rationale'
-    | 'requiresHumanReview'
-    | 'trustScore'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly decidedProposals: ProductionProposal.ObjectSet;
-    readonly governedProposal: $SingleLinkAccessor<ProductionProposal>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic5911ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +58,9 @@ export namespace GovernorDirective {
     /**
      *   property status: active
      *
-     *   display name: 'DirectiveId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly directiveId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'DirectiveType'
-     */
-    readonly directiveType: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,33 +82,33 @@ export namespace GovernorDirective {
     /**
      *   property status: active
      *
-     *   display name: 'IssuedAt'
+     *   display name: 'MappingRelation'
      */
-    readonly issuedAt: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposalId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Rationale'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly rationale: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresHumanReview'
+     *   display name: 'TargetConceptCode'
      */
-    readonly requiresHumanReview: $PropType['boolean'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrustScore'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly trustScore: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,35 +124,35 @@ export namespace GovernorDirective {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernorDirective, GovernorDirective.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5911CrosswalkEdge, Isic5911CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorDirective.Props = keyof GovernorDirective.Props,
-  > = $Osdk.Instance<GovernorDirective, OPTIONS, K>;
+    K extends keyof Isic5911CrosswalkEdge.Props = keyof Isic5911CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic5911CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorDirective.Props = keyof GovernorDirective.Props,
+    K extends keyof Isic5911CrosswalkEdge.Props = keyof Isic5911CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernorDirective extends $ObjectTypeDefinition {
+export interface Isic5911CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernorDirective';
-  primaryKeyApiName: 'directiveId';
+  apiName: 'Isic5911CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernorDirective.ObjectSet;
-    props: GovernorDirective.Props;
-    linksType: GovernorDirective.Links;
-    strictProps: GovernorDirective.StrictProps;
-    requiredProps: 'directiveId';
-    apiName: 'GovernorDirective';
-    description: 'A structured oversight directive issued by the independent Governor after reviewing a proposal, earning advisor trust through the propose-advise-govern-decide cycle.';
-    displayName: 'Governor Directive';
+    objectSet: Isic5911CrosswalkEdge.ObjectSet;
+    props: Isic5911CrosswalkEdge.Props;
+    linksType: Isic5911CrosswalkEdge.Links;
+    strictProps: Isic5911CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic5911CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-5911 concepts to external registries.';
+    displayName: 'ISIC-5911 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -154,19 +160,30 @@ export interface GovernorDirective extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      decidedProposals: $ObjectMetadata.Link<ProductionProposal, true>;
-      governedProposal: $ObjectMetadata.Link<ProductionProposal, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic5911ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'directiveId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,9 @@ export interface GovernorDirective extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DirectiveId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      directiveId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DirectiveType'
-       */
-      directiveType: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,33 +217,33 @@ export interface GovernorDirective extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuedAt'
+       *   display name: 'MappingRelation'
        */
-      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'OntologyVerificationState'
        */
-      proposalId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Rationale'
+       *   display name: 'RepositoryAnchorId'
        */
-      rationale: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresHumanReview'
+       *   display name: 'TargetConceptCode'
        */
-      requiresHumanReview: $PropertyDef<'boolean', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrustScore'
+       *   display name: 'TargetSchemeCode'
        */
-      trustScore: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,21 +257,21 @@ export interface GovernorDirective extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernorDirective';
+    rid: 'ri.Isic5911CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'directiveId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernorDirective = {
+export const Isic5911CrosswalkEdge = {
   type: 'object',
-  apiName: 'GovernorDirective',
+  apiName: 'Isic5911CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'directiveId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernorDirective',
+    rid: 'ri.Isic5911CrosswalkEdge',
   },
-} satisfies GovernorDirective & { internalDoNotUseMetadata: { rid: string } } as GovernorDirective;
+} satisfies Isic5911CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic5911CrosswalkEdge;
